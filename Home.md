@@ -1,0 +1,107 @@
+# Welcome to the github wiki for this fork of Flask-AppBuilder!
+
+In my first attempts to clone this repo and run the tests succussfully, had many issues - not least because i am also new to docker.  
+
+making these notes to log a fresh start.
+
+------
+# 0.
+January 2021
+
+## 0.1 System context
+
+Running with Raspberry Pi OS on Raspberry Pi 4 (8gb).
+
+In the following I will often dump text from terminal like this:
+
+```
+pi@rpi4b:~ $ uname -m
+armv7l
+```
+
+Because Ras Pi, PyCharm Professional Edition needed a couple tweaks (relating to libpty.so and fsnotifier-armv7l) to get it working. these seem fine.
+
+## 0.2 Docker and docker-compose 
+are both installed:
+```
+pi@rpi4b:~ $ docker -v
+Docker version 20.10.2, build 2291f61
+pi@rpi4b:~ $ docker-compose -v
+docker-compose version 1.27.4, build unknown
+```
+### 0.2.1 Install notes for docker
+
+https://docs.docker.com/engine/install/debian/#install-using-the-convenience-script
+
+```
+pi@rpi4b:~ $ which pip3
+/usr/bin/pip3
+pi@rpi4b:~ $ sudo pip3 install docker-compose
+```
+
+
+## 0.3 Getting started
+
+This fork repo was cloned via PyCharm to a new project in the IDE, and a **venv** for it is activated and `pip install -r requirements.txt -r requirements-dev.txt` has been done on it.
+
+Following advice in CONTRIBUTING.rst, there are two steps for to "verify that all tests are green" (1: docker-compose; 2: tox)
+
+### 0.3.1 First error: .env
+.env was not found, so created it to proceed:
+```
+(venv) pi@rpi4b:~/PycharmProjects/Flask-AppBuilder $ docker-compose up -d
+ERROR: Couldn't find env file: /home/pi/PycharmProjects/Flask-AppBuilder/.env
+(venv) pi@rpi4b:~/PycharmProjects/Flask-AppBuilder $ touch .env
+(venv) pi@rpi4b:~/PycharmProjects/Flask-AppBuilder $ docker-compose up -d
+Recreating fab-postgres ... done
+
+```
+
+### 0.3.2 tox first run
+
+```
+(venv) pi@rpi4b:~/PycharmProjects/Flask-AppBuilder $ tox -e postgres
+GLOB sdist-make: /home/pi/PycharmProjects/Flask-AppBuilder/setup.py
+postgres create: /home/pi/PycharmProjects/Flask-AppBuilder/.tox/postgres
+postgres installdeps: -rrequirements.txt, -rrequirements-dev.txt
+postgres inst: /home/pi/PycharmProjects/Flask-AppBuilder/.tox/.tmp/package/1/Flask-AppBuilder-3.1.1.zip
+postgres installed: apispec==3.3.0,appdirs==1.4.4,attrs==19.1.0,Babel==2.6.0,black==19.3b0,Click==7.0,colorama==0.4.1,coverage==4.5.3,defusedxml==0.5.0,distlib==0.3.1,dnspython==1.16.0,email-validator==1.0.5,filelock==3.0.12,flake8==3.6.0,flake8-import-order==0.18,Flask==1.1.1,Flask-AppBuilder @ file:///home/pi/PycharmProjects/Flask-AppBuilder/.tox/.tmp/package/1/Flask-AppBuilder-3.1.1.zip,Flask-Babel==1.0.0,Flask-JWT-Extended==3.18.0,Flask-Login==0.4.1,Flask-OpenID==1.2.5,Flask-SQLAlchemy==2.4.0,Flask-WTF==0.14.2,funcparserlib==0.3.6,idna==2.9,importlib-metadata==3.3.0,itsdangerous==1.1.0,Jinja2==2.10.1,jmespath==0.9.5,jsonschema==3.0.1,MarkupSafe==1.1.1,marshmallow==3.5.1,marshmallow-enum==1.5.1,marshmallow-sqlalchemy==0.23.0,mccabe==0.6.1,mockldap==0.3.0.post1,nose==1.3.7,pip-tools==3.5.0,pluggy==0.13.1,prison==0.1.3,py==1.10.0,pyasn1==0.4.8,pyasn1-modules==0.2.8,pycodestyle==2.4.0,pyflakes==2.0.0,PyJWT==1.7.1,pyrsistent==0.14.11,python-dateutil==2.8.0,python-ldap==3.3.1,python3-openid==3.1.0,pytz==2018.9,PyYAML==5.1,six==1.12.0,SQLAlchemy==1.3.1,SQLAlchemy-Utils==0.33.9,toml==0.10.2,tox==3.5.3,typing-extensions==3.7.4.3,virtualenv==20.2.2,Werkzeug==0.15.5,WTForms==2.2.1,zipp==3.4.0
+postgres run-test-pre: PYTHONHASHSEED='2439878456'
+postgres runtests: commands[0] | nosetests --stop -v --with-coverage --cover-package=flask_appbuilder flask_appbuilder.tests '--ignore-files=test_mongoengine\.py'
+test_ldapsearch (flask_appbuilder.tests._test_ldapsearch.LDAPSearchTestCase) ... /home/pi/PycharmProjects/Flask-AppBuilder/.tox/postgres/lib/python3.7/site-packages/flask_sqlalchemy/__init__.py:814: UserWarning: Neither SQLALCHEMY_DATABASE_URI nor SQLALCHEMY_BINDS is set. Defaulting SQLALCHEMY_DATABASE_URI to "sqlite:///:memory:".
+  'Neither SQLALCHEMY_DATABASE_URI nor SQLALCHEMY_BINDS is set. '
+/home/pi/PycharmProjects/Flask-AppBuilder/.tox/postgres/lib/python3.7/site-packages/flask_sqlalchemy/__init__.py:835: FSADeprecationWarning: SQLALCHEMY_TRACK_MODIFICATIONS adds significant overhead and will be disabled by default in the future.  Set it to True or False to suppress this warning.
+  'SQLALCHEMY_TRACK_MODIFICATIONS adds significant overhead and '
+ok
+test_ldapsearchfilter (flask_appbuilder.tests._test_ldapsearch.LDAPSearchTestCase) ... /home/pi/PycharmProjects/Flask-AppBuilder/.tox/postgres/lib/python3.7/site-packages/flask_sqlalchemy/__init__.py:835: FSADeprecationWarning: SQLALCHEMY_TRACK_MODIFICATIONS adds significant overhead and will be disabled by default in the future.  Set it to True or False to suppress this warning.
+  'SQLALCHEMY_TRACK_MODIFICATIONS adds significant overhead and '
+ok
+test_register_and_attach_dynamic_role (flask_appbuilder.tests._test_oauth_registration_role.OAuthRegistrationRoleTestCase) ... ok
+test_register_and_attach_static_role (flask_appbuilder.tests._test_oauth_registration_role.OAuthRegistrationRoleTestCase) ... ok
+test_self_registration_not_enabled (flask_appbuilder.tests._test_oauth_registration_role.OAuthRegistrationRoleTestCase) ... ok
+test_create_admin (flask_appbuilder.tests.test_0_fixture.TestData) ... ERROR
+
+======================================================================
+ERROR: test_create_admin (flask_appbuilder.tests.test_0_fixture.TestData)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pi/PycharmProjects/Flask-AppBuilder/flask_appbuilder/tests/test_0_fixture.py", line 22, in setUp
+    self.appbuilder = AppBuilder(self.app, self.db.session)
+  File "/home/pi/PycharmProjects/Flask-AppBuilder/flask_appbuilder/base.py", line 148, in __init__
+    self.init_app(app, session)
+  File "/home/pi/PycharmProjects/Flask-AppBuilder/flask_appbuilder/base.py", line 202, in init_app
+    self.sm = self.security_manager_class(self)
+  File "/home/pi/PycharmProjects/Flask-AppBuilder/flask_appbuilder/security/sqla/manager.py", line 77, in __init__
+    self.create_db()
+  File "/home/pi/PycharmProjects/Flask-AppBuilder/flask_appbuilder/security/sqla/manager.py", line 97, in create_db
+    exit(1)
+  File "/usr/lib/python3.7/_sitebuiltins.py", line 26, in __call__
+    raise SystemExit(code)
+SystemExit: 1
+-------------------- >> begin captured logging << --------------------
+flask_appbuilder.security.sqla.manager: ERROR: DB Creation and initialization failed: No module named 'psycopg2'
+--------------------- >> end captured logging << ---------------------
+
+```
+ 
+ 
