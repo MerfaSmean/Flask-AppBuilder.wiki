@@ -104,11 +104,7 @@ flask_appbuilder.security.sqla.manager: ERROR: DB Creation and initialization fa
 
 ```
  
- ## 0.4 short description of previous runs
-
-I did not keep a record of previous attempts, at one point I had incremented through enough setup fixes to get the number of failing tests down to about 60, but then changed more things that put me back to only about 27 tests passing (those being the ones that pass by asserting falseness).  Thus I am documenting every step here - although I have changed other stuff outside of this project since then, which might affect it,,,
-
-## 0.5 address the error, run again...
+## 0.3.3 No module named 'psycopg2'
 ```
 (venv) pi@rpi4b:~/PycharmProjects/Flask-AppBuilder $ pip install psycopg2
 Looking in indexes: https://pypi.org/simple, https://www.piwheels.org/simple
@@ -117,6 +113,69 @@ Collecting psycopg2
 Installing collected packages: psycopg2
 Successfully installed psycopg2-2.8.6
 ```
+then run the tox command again... but still: `No module named 'psycopg2'` (end of output shown below, before next `pip install` ... )
 
+```
+Ran 6 tests in 14.629s
 
+FAILED (errors=1)
+ERROR: InvocationError for command '/home/pi/PycharmProjects/Flask-AppBuilder/.tox/postgres/bin/nosetests --stop -v --with-coverage --cover-package=flask_appbuilder flask_appbuilder.tests --ignore-files=test_mongoengine\\.py' (exited with code 1)
+__________________________________________________________________________________________________________________ summary ___________________________________________________________________________________________________________________
+ERROR:   postgres: commands failed
+(venv) pi@rpi4b:~/PycharmProjects/Flask-AppBuilder $ pip install psycopg2-binary
+Looking in indexes: https://pypi.org/simple, https://www.piwheels.org/simple
+Collecting psycopg2-binary
+  Using cached https://www.piwheels.org/simple/psycopg2-binary/psycopg2_binary-2.8.6-cp37-cp37m-linux_armv7l.whl (459 kB)
+Installing collected packages: psycopg2-binary
+Successfully installed psycopg2-binary-2.8.6
+(venv) pi@rpi4b:~/PycharmProjects/Flask-AppBuilder $ tox -e postgres
+
+```
+... various things tried around this. The most annoying thing is that I know I got past this error in the past . . . I don't event use postgres in my projects...
+
+## 0.4 tox -e api-sqlite
+
+maybe can sidestep the issue if use api-sqlite instead -> yes, we now get a few extra pass before the fail:
+```
+(venv) pi@rpi4b:~/PycharmProjects/Flask-AppBuilder $ tox -e api-sqlite
+GLOB sdist-make: /home/pi/PycharmProjects/Flask-AppBuilder/setup.py
+api-sqlite create: /home/pi/PycharmProjects/Flask-AppBuilder/.tox/api-sqlite
+api-sqlite installdeps: -rrequirements.txt, -rrequirements-dev.txt
+api-sqlite inst: /home/pi/PycharmProjects/Flask-AppBuilder/.tox/.tmp/package/1/Flask-AppBuilder-3.1.1.zip
+api-sqlite installed: apispec==3.3.0,appdirs==1.4.4,attrs==19.1.0,Babel==2.6.0,black==19.3b0,Click==7.0,colorama==0.4.1,coverage==4.5.3,defusedxml==0.5.0,distlib==0.3.1,dnspython==1.16.0,email-validator==1.0.5,filelock==3.0.12,flake8==3.6.0,flake8-import-order==0.18,Flask==1.1.1,Flask-AppBuilder @ file:///home/pi/PycharmProjects/Flask-AppBuilder/.tox/.tmp/package/1/Flask-AppBuilder-3.1.1.zip,Flask-Babel==1.0.0,Flask-JWT-Extended==3.18.0,Flask-Login==0.4.1,Flask-OpenID==1.2.5,Flask-SQLAlchemy==2.4.0,Flask-WTF==0.14.2,funcparserlib==0.3.6,idna==2.9,importlib-metadata==3.3.0,itsdangerous==1.1.0,Jinja2==2.10.1,jmespath==0.9.5,jsonschema==3.0.1,MarkupSafe==1.1.1,marshmallow==3.5.1,marshmallow-enum==1.5.1,marshmallow-sqlalchemy==0.23.0,mccabe==0.6.1,mockldap==0.3.0.post1,nose==1.3.7,pip-tools==3.5.0,pluggy==0.13.1,prison==0.1.3,py==1.10.0,pyasn1==0.4.8,pyasn1-modules==0.2.8,pycodestyle==2.4.0,pyflakes==2.0.0,PyJWT==1.7.1,pyrsistent==0.14.11,python-dateutil==2.8.0,python-ldap==3.3.1,python3-openid==3.1.0,pytz==2018.9,PyYAML==5.1,six==1.12.0,SQLAlchemy==1.3.1,SQLAlchemy-Utils==0.33.9,toml==0.10.2,tox==3.5.3,typing-extensions==3.7.4.3,virtualenv==20.2.2,Werkzeug==0.15.5,WTForms==2.2.1,zipp==3.4.0
+api-sqlite run-test-pre: PYTHONHASHSEED='4114091840'
+api-sqlite runtests: commands[0] | nosetests --stop -v --with-coverage --cover-package=flask_appbuilder flask_appbuilder.tests '--ignore-files=test_mongoengine\.py'
+test_ldapsearch (flask_appbuilder.tests._test_ldapsearch.LDAPSearchTestCase) ... /home/pi/PycharmProjects/Flask-AppBuilder/.tox/api-sqlite/lib/python3.7/site-packages/flask_sqlalchemy/__init__.py:814: UserWarning: Neither SQLALCHEMY_DATABASE_URI nor SQLALCHEMY_BINDS is set. Defaulting SQLALCHEMY_DATABASE_URI to "sqlite:///:memory:".
+  'Neither SQLALCHEMY_DATABASE_URI nor SQLALCHEMY_BINDS is set. '
+/home/pi/PycharmProjects/Flask-AppBuilder/.tox/api-sqlite/lib/python3.7/site-packages/flask_sqlalchemy/__init__.py:835: FSADeprecationWarning: SQLALCHEMY_TRACK_MODIFICATIONS adds significant overhead and will be disabled by default in the future.  Set it to True or False to suppress this warning.
+  'SQLALCHEMY_TRACK_MODIFICATIONS adds significant overhead and '
+ok
+test_ldapsearchfilter (flask_appbuilder.tests._test_ldapsearch.LDAPSearchTestCase) ... /home/pi/PycharmProjects/Flask-AppBuilder/.tox/api-sqlite/lib/python3.7/site-packages/flask_sqlalchemy/__init__.py:835: FSADeprecationWarning: SQLALCHEMY_TRACK_MODIFICATIONS adds significant overhead and will be disabled by default in the future.  Set it to True or False to suppress this warning.
+  'SQLALCHEMY_TRACK_MODIFICATIONS adds significant overhead and '
+ok
+test_register_and_attach_dynamic_role (flask_appbuilder.tests._test_oauth_registration_role.OAuthRegistrationRoleTestCase) ... ok
+test_register_and_attach_static_role (flask_appbuilder.tests._test_oauth_registration_role.OAuthRegistrationRoleTestCase) ... ok
+test_self_registration_not_enabled (flask_appbuilder.tests._test_oauth_registration_role.OAuthRegistrationRoleTestCase) ... ok
+test_create_admin (flask_appbuilder.tests.test_0_fixture.TestData) ... ok
+test_create_ro_user (flask_appbuilder.tests.test_0_fixture.TestData) ... ok
+test_data (flask_appbuilder.tests.test_0_fixture.TestData) ... ok
+REST Api: Test auth login CSRF ... FAIL
+
+======================================================================
+FAIL: REST Api: Test auth login CSRF
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pi/PycharmProjects/Flask-AppBuilder/flask_appbuilder/tests/test_api.py", line 89, in test_auth_login
+    self.assertEqual(rv.status_code, 200)
+AssertionError: 401 != 200
+
+[...]
+
+Ran 9 tests in 40.640s
+
+FAILED (failures=1)
+ERROR: InvocationError for command '/home/pi/PycharmProjects/Flask-AppBuilder/.tox/api-sqlite/bin/nosetests --stop -v --with-coverage --cover-package=flask_appbuilder flask_appbuilder.tests --ignore-files=test_mongoengine\\.py' (exited with code 1)
+__________________________________________________________________________________________________________________ summary ___________________________________________________________________________________________________________________
+ERROR:   api-sqlite: commands failed
+```
 
