@@ -1,8 +1,35 @@
 # Welcome to the github wiki for this fork of Flask-AppBuilder!
 
-In my first attempts to clone this repo and run the tests succussfully, had many issues - not least because i am also new to docker.  
+In my first attempts to clone this repo and run the tests successfully, had many issues - not least because i am also new to docker.  
 
 making these notes to log a fresh start.
+
+# 1.
+(see below for previous notes, including system context at ## 0.1 )
+
+try running the tests dir with nosetest via IDE instead of docker/tox
+
+## 1.1 first nose run
+
+on first run this way, quickly (8sec) arrived at `Tests failed: 148, passed: 3` due to `SQLALCHEMY_DATABASE_URI` fail
+
+edit line 3 of **flask_appbuilder/tests/config_api.py** :
+```python
+SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"  # os.environ.get("SQLALCHEMY_DATABASE_URI")
+```
+then run nosetests again...
+
+## 1.2 lots fail on .assertEqual(rv.status_code, 200)
+
+In progress of running the test, but can see that so far the only passing tests are things that look for failure.  
+
+There are lots that are failing because wrong status code... e.g:
+
+- `REST Api: Test auth login CSRF`  -> `Exception:  :: 401 != 200`
+- `REST Api: Test auth base limited authorization` -> `Exception:  :: 422 != 200`
+- `REST Api: Test safe decorator 500` -> `Exception:  :: 422 != 500`
+
+
 
 ------
 # 0.
