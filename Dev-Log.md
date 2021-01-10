@@ -44,6 +44,9 @@ SQLALCHEMY_DATABASE_URI = "sqlite:///test.db"  # os.environ.get("SQLALCHEMY_DATA
 So far, run is at 14 failed and 51 passed of 151 tests... 
 maybe next run actually set the environment variable instead of editing the config.py !
 
+Ended at 46 fail, 105 passed.  
+Exported results to both xml and html with 'Test Results - dev 1_3' in filename.
+
 ------
 # 0.
 January 2021
