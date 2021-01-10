@@ -29,7 +29,9 @@ There are lots that are failing because wrong status code... e.g:
 - `REST Api: Test auth base limited authorization` -> `Exception:  :: 422 != 200`
 - `REST Api: Test safe decorator 500` -> `Exception:  :: 422 != 500`
 
+_maybe the use of in memory db is the problem, will try changing database URI (as in 1.1. above) to a file instead_
 
+At end of run, `Tests failed: 124, passed: 27` (22 m 30 s 775 ms)
 
 ------
 # 0.
