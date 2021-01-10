@@ -1,8 +1,12 @@
-# Welcome to the github wiki for this fork of Flask-AppBuilder!
+Welcome to the github wiki for this fork of Flask-AppBuilder!
 
-In my first attempts to clone this repo and run the tests successfully, had many issues - not least because i am also new to docker.  
+These notes are being added to with each new section above the previous (-> zero will be found at the bottom of the page).
 
-making these notes to log a fresh start.
+Summary of the sections:
+
+- [0 - System context and getting started](#0)
+- [1 - Ended at 46 failed tests, 105 passed](#1)
+
 
 # 1.
 (see below for previous notes, including system context at ## 0.1 )
@@ -44,12 +48,14 @@ SQLALCHEMY_DATABASE_URI = "sqlite:///test.db"  # os.environ.get("SQLALCHEMY_DATA
 So far, run is at 14 failed and 51 passed of 151 tests... 
 maybe next run actually set the environment variable instead of editing the config.py !
 
-Ended at 46 fail, 105 passed.  
+Ended at 46 failed tests, 105 passed.  
 Exported results to both xml and html with 'Test Results - dev 1_3' in filename.
 
 ------
 # 0.
 January 2021
+
+In my first attempt to run the Flask-AppBuilder tests successfully, in a clone of this fork, had many issues - eventually I decided to start over and am this time making these notes along the way.
 
 ## 0.1 System context
 
