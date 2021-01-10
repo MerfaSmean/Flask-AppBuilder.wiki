@@ -25,13 +25,24 @@ In progress of running the test, but can see that so far the only passing tests 
 
 There are lots that are failing because wrong status code... e.g:
 
-- `REST Api: Test auth login CSRF`  -> `Exception:  :: 401 != 200`
-- `REST Api: Test auth base limited authorization` -> `Exception:  :: 422 != 200`
-- `REST Api: Test safe decorator 500` -> `Exception:  :: 422 != 500`
+`REST Api: Test auth login CSRF`  -> `Exception:  :: 401 != 200`
+`REST Api: Test auth base limited authorization` -> `Exception:  :: 422 != 200`
+`REST Api: Test safe decorator 500` -> `Exception:  :: 422 != 500`
 
-_maybe the use of in memory db is the problem, will try changing database URI (as in 1.1. above) to a file instead_
+- _maybe the use of in-memory db is the problem . . ._
 
 At end of run, `Tests failed: 124, passed: 27` (22 m 30 s 775 ms)
+
+**output saved as both html and xml** - for haibt forming, I don't think this will be usefull, compared to the next run...
+
+## 1.3 with sqlite:///test.db
+-> line 3 of **flask_appbuilder/tests/config_api.py** is now:
+```python
+SQLALCHEMY_DATABASE_URI = "sqlite:///test.db"  # os.environ.get("SQLALCHEMY_DATABASE_URI")
+```
+
+So far, run is at 14 failed and 51 passed of 151 tests... 
+maybe next run actually set the environment variable instead of editing the config.py !
 
 ------
 # 0.
