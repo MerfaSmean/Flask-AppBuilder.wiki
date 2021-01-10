@@ -104,4 +104,19 @@ flask_appbuilder.security.sqla.manager: ERROR: DB Creation and initialization fa
 
 ```
  
- 
+ ## 0.4 short description of previous runs
+
+I did not keep a record of previous attempts, at one point I had incremented through enough setup fixes to get the number of failing tests down to about 60, but then changed more things that put me back to only about 27 tests passing (those being the ones that pass by asserting falseness).  Thus I am documenting every step here - although I have changed other stuff outside of this project since then, which might affect it,,,
+
+## 0.5 address the error, run again...
+```
+(venv) pi@rpi4b:~/PycharmProjects/Flask-AppBuilder $ pip install psycopg2
+Looking in indexes: https://pypi.org/simple, https://www.piwheels.org/simple
+Collecting psycopg2
+  Using cached https://www.piwheels.org/simple/psycopg2/psycopg2-2.8.6-cp37-cp37m-linux_armv7l.whl (459 kB)
+Installing collected packages: psycopg2
+Successfully installed psycopg2-2.8.6
+```
+
+
+
