@@ -8,6 +8,25 @@ Summary of the sections:
 - [1 - Ended at 46 failed tests, 105 passed](#1)
 - [2 - Ends with Tests failed: 58, passed: 93](#2)
 
+
+# 3.
+
+## 3.1
+
+The first logged fail in the previous run was due to `Exception: (sqlite3.IntegrityError) UNIQUE constraint failed: model2.field_string` - perhaps there had been a cancelled run which did not tear down properly... deleted the **test.db** file and re run tests.
+
+Runner ends with Tests failed: 46, passed: 105
+
+(compared to previously 93 passing - note that this is same number passing as at end of section #1 in these notes.)
+
+Exported results to both xml and html with 'Test Results - dev 3_1' in filename.
+
+committed changes to new branch `run_tests_3`
+
+
+------
+
+
 # 2.
 
 checked out new branch from `master` -> config_api.py is reset with line 3 as
@@ -84,6 +103,8 @@ Runner ends with Tests failed: 58, passed: 93
 Exported results to both xml and html with 'Test Results - dev 2_1' in filename.
 
 committed changes to new branch `run_tests_2`
+
+
 
 ------
 
